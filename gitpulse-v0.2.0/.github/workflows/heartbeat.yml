@@ -1,0 +1,43 @@
+name: Repository heartbeat
+on:
+  schedule:
+    - cron: '17 7,15,23 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview without committing
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: gitpulse-heartbeat-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  heartbeat:
+    if: github.ref_name == github.event.repository.default_branch && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Validate, record and publish
+        env:
+          PULSE_TZ: ${{ vars.PULSE_TIMEZONE || 'UTC' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          AUTHOR_EMAIL: ${{ vars.PULSE_AUTHOR_EMAIL }}
+          OWNER: ${{ github.repository_owner }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: bash scripts/heartbeat.sh
+      - name: Summary
+        if: always()
+        env:
+          PULSE_TZ: ${{ vars.PULSE_TIMEZONE || 'UTC' }}
+        run: |
+          echo '### GitPulse maintenance ledger' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          python3 -m gitpulse status --timezone "$PULSE_TZ" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

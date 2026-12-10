@@ -1,0 +1,19 @@
+name: Bug report
+description: Report incorrect GitPulse behavior
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Include expected behavior and actual behavior; redact personal data.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: GitPulse version and Python version
+    validations:
+      required: true
