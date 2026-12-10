@@ -1,1 +1,18 @@
-{"schema": 2, "heartbeats": []}
+{
+  "schema": 2,
+  "heartbeats": [
+    {
+      "date": "2026-12-10",
+      "timezone": "UTC",
+      "recorded_at": "2026-12-10T19:12:13+00:00",
+      "source": "automated-heartbeat",
+      "checks": {
+        "tracked_files": 18,
+        "head": "0f37890f81265311bbdcf71adab953cee198812f",
+        "whitespace_check": "passed"
+      },
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sha256": "24360a7c0ff738aaf3a1b5dd18c4216d00018a13ceeb09673c040f2dd81ce437"
+    }
+  ]
+}
